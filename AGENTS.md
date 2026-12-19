@@ -21,6 +21,7 @@ public/               # arquivos estáticos (inclui .htaccess de SPA)
 
 - Node.js: o `.nvmrc` pede 20.19.1; o Node 22 também funciona.
 - Instalar: `npm ci`
+- Configuração: copie `.env.example` para `.env.local` e preencha `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` (necessárias para o site carregar dados; o build passa sem elas).
 - Desenvolvimento: `npm run dev`
 - Build: `npm run build` (gera `dist/`)
 - Pré-visualizar o build: `npm run preview`
