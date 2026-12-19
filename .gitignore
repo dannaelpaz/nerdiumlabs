@@ -1,3 +1,6 @@
 .vercel
 node_modules
-deploy.bat
+deploy.bat.env
+.env.*
+!.env.example
+dist

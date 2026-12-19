@@ -6,7 +6,14 @@ import './index.css';
 import { createClient } from '@supabase/supabase-js';
 import { SupabaseContext } from './lib/supabaseContext';
 
-const supabase = createClient('https://wgqjllmpecgakvmhvqye.supabase.co', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndncWpsbG1wZWNnYWt2bWh2cXllIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDc0OTU4MTYsImV4cCI6MjA2MzA3MTgxNn0.-aCVHRXwfW7VrxVHgcYprbfD0Rq-rtdTy1Eqo8kAmew');
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+
+if (!supabaseUrl || !supabaseAnonKey) {
+  throw new Error('Defina VITE_SUPABASE_URL e VITE_SUPABASE_ANON_KEY (veja .env.example).');
+}
+
+const supabase = createClient(supabaseUrl, supabaseAnonKey);
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
